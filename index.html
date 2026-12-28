@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livraison Repas</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header>
+        <h1>🍔FRIX Restaurant</h1>
+
+        <div class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </header>
+ <section class="categories">
+
+    </section>
+<section class="hero">
+        <div class="hero-content">
+            <h2>Delicious Food For Everyone</h2>
+            <p>Discover the best meals in town</p>
+        </div>
+    </section>
+      <section class="dishes">
+        <section class="offers">
+
+    <h2>Special Offers</h2>
+
+    <div class="offer-cards">
+
+        <div class="offer-card">
+            <h3>Pizza Weekend</h3>
+            <p>Get 30% off on all pizzas every Weekend.</p>
+        </div>
+
+        <div class="offer-card">
+            <h3>Family Pack</h3>
+            <p>Free dessert with every family meal.</p>
+        </div>
+
+        <div class="offer-card">
+            <h3>Student Offer</h3>
+            <p>Special discounts for university students.</p>
+        </div>
+
+    </div>
+    <!-- MENU -->
+
+    <section class="menu" id="menu">
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/photo 2.jfif" alt="burger">
+
+            <h2>Burger</h2>
+
+            <p>Délicieux burger avec fromage</p>
+
+            <div class="price">800 DA</div>
+
+            <button onclick="addToCart('Burger',800)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/photo 1.jfif" alt="pizza">
+
+            <h2>Pizza</h2>
+
+            <p>Pizza italienne très délicieuse</p>
+
+            <div class="price">1200 DA</div>
+
+            <button onclick="addToCart('Pizza',1200)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/tacos.jpg" alt="tacos">
+
+            <h2>Tacos</h2>
+
+            <p>Tacos avec sauce spéciale</p>
+
+            <div class="price">900 DA</div>
+
+            <button onclick="addToCart('Tacos',900)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/frites.jpg" alt="frites">
+
+            <h2>Frites</h2>
+
+            <p>Frites croustillantes et chaudes</p>
+
+            <div class="price">500 DA</div>
+
+            <button onclick="addToCart('Frites',500)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/hot dog.jpg" alt="hotdog">
+
+            <h2>Hot Dog</h2>
+
+            <p>Hot dog avec sauce spéciale</p>
+
+            <div class="price">700 DA</div>
+
+            <button onclick="addToCart('Hot Dog',700)">
+                Ajouter
+            </button>
+
+        </div>
+
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/poulet.jpg" alt="poulet">
+
+            <h2>Poulet Frit</h2>
+
+            <p>Poulet frit très délicieux</p>
+
+            <div class="price">1000 DA</div>
+
+            <button onclick="addToCart('Poulet Frit',1500)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/coca.jpg" alt="coca">
+
+            <h2>Coca Cola</h2>
+
+            <p>Boisson fraîche</p>
+
+            <div class="price">250 DA</div>
+
+            <button onclick="addToCart('Coca Cola',250)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/halwa.jpg" alt="dessert">
+
+            <h2>Dessert</h2>
+
+            <p>Dessert sucré délicieux</p>
+
+            <div class="price">600 DA</div>
+
+            <button onclick="addToCart('Dessert',600)">
+                Ajouter
+            </button>
+
+        </div>
+
+        <div class="card" onclick="openModel(this)">
+
+            <img src="image/halwa2.jpg" alt="donut">
+
+            <h2>Dessert/2</h2>
+
+            <p>Donut chocolat délicieux</p>
+
+            <div class="price">400 DA</div>
+
+            <button onclick="addToCart('Donut',400)">
+                Ajouter
+            </button>
+
+        </div>
+
+    </section>
+    <section class="cart">
+
+        <h2>🛒 Panier</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-total">
+            <h3>Total : <span id="total">0</span> DA</h3>
+
+            <h3>Articles : <span id="articles">0</span></h3>
+            <button class="confirm-btn" onclick="confirmOrder()">Confirmer la commande</button>
+        </div>
+</section>
+    </section>
+    <section class="contact">
+        <div class="contact-info">
+            <h2>Contact Us</h2>
+            <p>
+                We'd love to hear from you. Feel free to contact us anytime.
+            </p>
+            <div class="info-box">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Constantine, Algeria</span>
+            </div>
+            <div class="info-box">
+                <i class="fa-solid fa-phone"></i>
+                <span>+213 656 98 57 58</span>
+            </div>
+            <div class="info-box">
+                <i class="fa-solid fa-envelope"></i>
+                <span>FRIX@email.com</span>
+            </div>
+        </div>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+    <section class="map">
+        <iframe 
+        src="https://www.google.com/maps?q=Constantine&output=embed"
+        loading="lazy">
+        </iframe>
+    </section>
+<footer class="footer" id="contact">
+
+    <h2>🍔FRIX Restaurant</h2>
+
+    <p>
+      Delicious food & unforgettable experience.
+    </p>
+
+    <div class="socials">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-tiktok"></i>
+    </div>
+
+    <p class="copy">
+      © 2026 All Rights Reserved
+    </p>
+
+  </footer>
+    <script src="script.js"></script>
+
+</body>
+</html>
